@@ -1,5 +1,5 @@
-# Production stack for the home server, deployed as a Portainer stack.
-# Every value comes from the stack's environment variables (set in Portainer);
+# Production stack for the home server, deployed with OpenMediaVault's Compose plugin.
+# Every value comes from the compose file's environment variables (set in OpenMediaVault);
 # .env.example lists them. Images are built by GitHub Actions, never here.
 name: job-ai
 

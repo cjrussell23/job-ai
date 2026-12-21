@@ -5,7 +5,7 @@ After each daily run, members who connected Discord get a direct message listing
 ## Set up the bot (admin, once)
 
 1. Open the [Discord Developer Portal](https://discord.com/developers/applications) and choose **New Application** (name it "Job Search").
-2. Under **Bot**, choose **Reset Token** and copy the token. Set it as `DISCORD_BOT_TOKEN` in the `job-ai` stack's environment variables in Portainer, then redeploy. The bot needs no privileged intents.
+2. Under **Bot**, choose **Reset Token** and copy the token. Set it as `DISCORD_BOT_TOKEN` in the `job-ai` compose file's environment variables in OpenMediaVault (Services → Compose → Files), then choose **Up** to recreate the containers. The bot needs no privileged intents.
 3. Under **OAuth2 → URL Generator**, tick the `bot` scope (no permissions are needed), open the generated link, and add the bot to a server you and the members share.
 
 A bot can only message people who share a server with it and allow direct messages from that server's members.

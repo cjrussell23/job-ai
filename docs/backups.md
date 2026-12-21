@@ -6,7 +6,7 @@ Backups stay on the same server, on a different drive from the database. That pr
 
 ## Setup
 
-In the `job-ai` stack's environment variables in Portainer:
+In the `job-ai` compose file's environment variables in OpenMediaVault (Services → Compose → Files):
 
 - `BACKUP_PASSPHRASE`: a long random passphrase (`openssl rand -base64 32`). **Store it somewhere other than the server, such as a password manager.** Without it the dumps cannot be decrypted.
 - `BACKUP_DIR`: a directory on a different drive from the Docker volume holding Postgres.

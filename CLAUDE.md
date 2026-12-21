@@ -88,7 +88,7 @@ This is a prototype, so keep tests light and aimed at what would hurt most.
 - One GitHub issue per piece of work, one short-lived branch and pull request per issue, squash-merged to `main`.
 - GitHub Actions runs type checking, linting and tests on every pull request. `main` stays deployable.
 - Direct pushes to `main` are for documentation only.
-- GitHub Actions builds the images and pushes them to GitHub's container registry; the server pulls them through Portainer. Migrations run when the web container starts.
+- GitHub Actions builds the images and pushes them to GitHub's container registry; the server pulls them through OpenMediaVault's Compose plugin. Migrations run when the web container starts.
 
 ## Conventions
 

@@ -273,7 +273,7 @@ Features: `members`, `profile`, `targets`, `jobs`, `sources`, `scoring`, `docume
 **Deployment**
 
 - GitHub Actions builds the web and scraper images and pushes them to GitHub's container registry.
-- The server pulls the images and restarts through Portainer. Rolling back is choosing the previous image.
+- The server pulls the images and restarts through OpenMediaVault's Compose plugin. Rolling back is setting `IMAGE_TAG` to the previous image's commit SHA.
 - Database migrations run when the web container starts.
 
 **Testing**
