@@ -91,7 +91,7 @@ Checks: `npm run typecheck`, `npm run lint`, `npm test` (tests use `jobai_test` 
 
 ## Deploying
 
-`docker-compose.yml` is the production stack: Postgres, the web app, the worker, the scraper and a nightly encrypted backup. Its images are built from `web/`, `scraper/` and `backup/` by GitHub Actions. Every setting is an environment variable listed in [`.env.example`](.env.example). The web container publishes no port; it joins the `cloudflared` container's Docker network, and the tunnel's public hostname points at `http://job-ai-web:3000`. See [docs/backups.md](docs/backups.md) for backups and restoring, and [docs/discord.md](docs/discord.md) for daily match messages.
+`docker-compose.yml` is the production stack: Postgres, the web app, the worker, the scraper and a nightly encrypted backup. Its images are built from `web/`, `scraper/` and `backup/` by GitHub Actions. Every setting is an environment variable listed in [`.env.example`](.env.example). The web container publishes no port; it joins the `cloudflared` container's Docker network, and the tunnel's public hostname points at `http://job-ai-web:3000`. The server runs it through OpenMediaVault's Compose plugin: to deploy a new build, choose **Pull** then **Up** on the `job-ai` compose file, which recreates the containers on the new `:latest` images and runs migrations as the web container starts. To roll back, set `IMAGE_TAG` to an earlier commit SHA. See [docs/backups.md](docs/backups.md) for backups and restoring, and [docs/discord.md](docs/discord.md) for daily match messages.
 
 ## Project docs
 
