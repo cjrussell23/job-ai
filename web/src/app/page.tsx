@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { PageLoading } from "@/components/page-loading";
 import { SiteHeader } from "@/components/site-header";
@@ -7,6 +8,8 @@ import { gradesByJob, targetChangePrompts } from "@/features/feedback/feedback";
 import { profileOf, profilesFor } from "@/features/jobs/company-profiles";
 import { companyLine } from "@/features/jobs/components/company-card";
 import { requireMember } from "@/features/members/session";
+import { setupFacts } from "@/features/onboarding/onboarding";
+import { setupComplete } from "@/features/onboarding/steps";
 import { FeedCard } from "@/features/scoring/components/feed-card";
 import { FeedFilters } from "@/features/scoring/components/feed-filters";
 import { RescoreBanner } from "@/features/scoring/components/rescore-banner";
@@ -19,6 +22,8 @@ import { listTargets, targetLabel } from "@/features/targets/targets";
 
 async function Feed({ searchParams }: { searchParams: PageProps<"/">["searchParams"] }) {
   const { userId, name, member } = await requireMember();
+  // Until the daily run has something to search for, the feed can only ever be empty.
+  if (!setupComplete(await setupFacts(userId, member))) redirect("/welcome");
   const [items, rescore, targets, params, grades, prompts] = await Promise.all([
     feedForUser(userId, member.targetFitWeight),
     rescoreStatus(userId),
